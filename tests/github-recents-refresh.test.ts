@@ -5,7 +5,7 @@ import { fetchRecentlyModifiedFiles } from "../lib/github";
 test("overlapping recents reads share the refresh and retry after an upstream error", async (t) => {
   const events = Array.from({ length: 15 }, (_, i) => ({
     type: "PushEvent",
-    repo: { name: "alanagoyal/demo" },
+    repo: { name: "verdoxOP/demo" },
     payload: { head: String(i) },
   }));
   const date = "2026-12-01T00:00:00Z";

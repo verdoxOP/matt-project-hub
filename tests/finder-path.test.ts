@@ -8,33 +8,33 @@ import {
 
 test("maps only Finder-supported terminal directories", () => {
   assert.equal(
-    getFinderOpenDirectoryTarget("/Users/alanagoyal/Desktop"),
-    "/Users/alanagoyal/Desktop"
+    getFinderOpenDirectoryTarget("/home/matt/Desktop"),
+    "/home/matt/Desktop"
   );
   assert.equal(getFinderOpenDirectoryTarget("/Applications"), "applications");
   assert.equal(getFinderOpenDirectoryTarget("/"), null);
-  assert.equal(getFinderOpenDirectoryTarget("/System"), null);
+  assert.equal(getFinderOpenDirectoryTarget("/etc"), null);
 });
 
 test("opens only existing GitHub project roots", () => {
   assert.equal(
     getFinderProjectRootTarget(
-      "/Users/alanagoyal/Projects/alanagoyal",
-      ["alanagoyal", "cli-crm"]
+      "/home/matt/Projects/mattOS",
+      ["mattOS", "cyberpet"]
     ),
-    "/Users/alanagoyal/Projects/alanagoyal"
+    "/home/matt/Projects/mattOS"
   );
   assert.equal(
     getFinderProjectRootTarget(
-      "/Users/alanagoyal/Projects/not-a-repo",
-      ["alanagoyal", "cli-crm"]
+      "/home/matt/Projects/not-a-repo",
+      ["mattOS", "cyberpet"]
     ),
     null
   );
   assert.equal(
     getFinderProjectRootTarget(
-      "/Users/alanagoyal/Projects/alanagoyal/components",
-      ["alanagoyal"]
+      "/home/matt/Projects/mattOS/components",
+      ["mattOS"]
     ),
     null
   );
@@ -42,20 +42,20 @@ test("opens only existing GitHub project roots", () => {
 
 test("builds clickable segments from the Finder section root", () => {
   assert.deepEqual(
-    getFinderPathSegments("/Users/alanagoyal/Projects/alanagoyal/components/apps/finder"),
+    getFinderPathSegments("/home/matt/Projects/mattOS/components/apps/finder"),
     [
-      { label: "Projects", path: "/Users/alanagoyal/Projects" },
-      { label: "alanagoyal", path: "/Users/alanagoyal/Projects/alanagoyal" },
-      { label: "components", path: "/Users/alanagoyal/Projects/alanagoyal/components" },
-      { label: "apps", path: "/Users/alanagoyal/Projects/alanagoyal/components/apps" },
-      { label: "finder", path: "/Users/alanagoyal/Projects/alanagoyal/components/apps/finder" },
+      { label: "Projects", path: "/home/matt/Projects" },
+      { label: "mattOS", path: "/home/matt/Projects/mattOS" },
+      { label: "components", path: "/home/matt/Projects/mattOS/components" },
+      { label: "apps", path: "/home/matt/Projects/mattOS/components/apps" },
+      { label: "finder", path: "/home/matt/Projects/mattOS/components/apps/finder" },
     ]
   );
 });
 
 test("keeps local and virtual roots concise", () => {
-  assert.deepEqual(getFinderPathSegments("/Users/alanagoyal/Documents"), [
-    { label: "Documents", path: "/Users/alanagoyal/Documents" },
+  assert.deepEqual(getFinderPathSegments("/home/matt/Documents"), [
+    { label: "Documents", path: "/home/matt/Documents" },
   ]);
   assert.deepEqual(getFinderPathSegments("trash/unused-assets"), [
     { label: "Trash", path: "trash" },

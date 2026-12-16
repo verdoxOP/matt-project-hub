@@ -16,7 +16,7 @@ export function AboutPanel({ onCategorySelect }: AboutPanelProps) {
 
   return (
     <div data-setting-search-id="about" className="max-w-lg mx-auto py-6 px-4">
-      {/* MacBook Image */}
+      {/* Device Image */}
       <div className="flex flex-col items-center mb-8">
         <div className="relative w-32 h-24 mb-4">
           <svg
@@ -68,8 +68,8 @@ export function AboutPanel({ onCategorySelect }: AboutPanelProps) {
             />
           </svg>
         </div>
-        <h2 className="text-xl font-semibold">MacBook Air</h2>
-        <p className="text-xs text-muted-foreground">M2, 2022</p>
+        <h2 className="text-xl font-semibold">mattOS</h2>
+        <p className="text-xs text-muted-foreground">web desktop</p>
       </div>
 
       {/* Specs Table */}
@@ -77,19 +77,15 @@ export function AboutPanel({ onCategorySelect }: AboutPanelProps) {
         <div className="divide-y divide-border/50">
           <div className="flex justify-between px-4 py-3">
             <span className="text-xs text-muted-foreground">Name</span>
-            <span className="text-xs">Alana&apos;s MacBook Air</span>
+            <span className="text-xs">matt&apos;s desktop</span>
           </div>
           <div className="flex justify-between px-4 py-3">
-            <span className="text-xs text-muted-foreground">Chip</span>
-            <span className="text-xs">Apple M2</span>
+            <span className="text-xs text-muted-foreground">Hostname</span>
+            <span className="text-xs">mattos</span>
           </div>
           <div className="flex justify-between px-4 py-3">
-            <span className="text-xs text-muted-foreground">Memory</span>
-            <span className="text-xs">24 GB</span>
-          </div>
-          <div className="flex justify-between px-4 py-3">
-            <span className="text-xs text-muted-foreground">Serial number</span>
-            <span className="text-xs">L76NXH926Q</span>
+            <span className="text-xs text-muted-foreground">User</span>
+            <span className="text-xs">matt</span>
           </div>
         </div>
       </div>

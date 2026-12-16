@@ -11,9 +11,9 @@ import type { Conversation } from "../types/messages";
 const conversations: Conversation[] = [
   {
     id: "one",
-    recipients: [{ id: "person-one", name: "Ada Lovelace" }],
+    recipients: [{ id: "person-one", name: "mattOS" }],
     messages: [
-      { id: "one-old", content: "Analytical Engine", sender: "Ada Lovelace", timestamp: "2026-01-01" },
+      { id: "one-old", content: "Render engine", sender: "mattOS", timestamp: "2026-01-01" },
       { id: "one-system", content: "Engine notice", sender: "system", timestamp: "2026-01-02" },
       { id: "one-new", content: "The engine can compose", sender: "me", timestamp: "2026-01-03" },
     ],
@@ -22,10 +22,10 @@ const conversations: Conversation[] = [
   },
   {
     id: "two",
-    name: "Babbage group",
-    recipients: [{ id: "person-two", name: "Charles Babbage" }],
+    name: "Rust group",
+    recipients: [{ id: "person-two", name: "Dungeon Crawler" }],
     messages: [
-      { id: "two-match", content: "A difference engine", sender: "Charles Babbage", timestamp: "2026-01-04" },
+      { id: "two-match", content: "A dungeon engine", sender: "Dungeon Crawler", timestamp: "2026-01-04" },
     ],
     lastMessageTime: "2026-01-04",
     unreadCount: 0,
@@ -54,7 +54,7 @@ describe("Messages search", () => {
         {
           id: "reaction-only",
           content: "Acknowledged",
-          sender: "Ada Lovelace",
+          sender: "mattOS",
           timestamp: "2026-01-05",
           reactions: [
             { type: "like", sender: "me", timestamp: "2026-01-05" },
@@ -80,11 +80,11 @@ describe("Messages search", () => {
 
   it("matches the displayed conversation name", () => {
     assert.deepEqual(
-      getConversationNameMatches(conversations, "babbage").map(({ id }) => id),
+      getConversationNameMatches(conversations, "rust").map(({ id }) => id),
       ["two"],
     );
     assert.deepEqual(
-      getConversationNameMatches(conversations, "ada").map(({ id }) => id),
+      getConversationNameMatches(conversations, "mattos").map(({ id }) => id),
       ["one"],
     );
   });

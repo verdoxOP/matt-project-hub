@@ -3,6 +3,7 @@
 import { useEffect, useState, useCallback } from "react";
 import { useWindowManager } from "@/lib/window-context";
 import { getAppById } from "@/lib/app-config";
+import { PROJECTS_DIR } from "@/lib/file-route-utils";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faApple } from "@fortawesome/free-brands-svg-icons";
 import { faWifi, faBatteryFull, faSliders } from "@fortawesome/free-solid-svg-icons";
@@ -30,7 +31,6 @@ import {
   getDelayUntilNextClockRefresh,
   getMenuBarClockRefreshMs,
 } from "@/lib/menu-bar-clock";
-import type { PodcastNotificationPayload } from "@/types/desktop-notification";
 import type { FinderViewMode } from "@/components/apps/finder/view-mode";
 import type { WeatherTemperatureUnit } from "@/lib/weather";
 import { TEXTEDIT_OPEN_FIND_EVENT } from "@/lib/textedit-find";
@@ -65,7 +65,6 @@ interface MenuBarProps {
   onLockScreen?: () => void;
   onLogout?: () => void;
   onOpenMessagesConversation?: (conversationId: string) => void;
-  onOpenPodcastNotification?: (notification: PodcastNotificationPayload) => void;
   finderViewMode?: FinderViewMode;
   onFinderViewModeChange?: (mode: FinderViewMode) => void;
   finderStatusBarVisible?: boolean;
@@ -99,7 +98,6 @@ export function MenuBar({
   onLockScreen,
   onLogout,
   onOpenMessagesConversation,
-  onOpenPodcastNotification,
   finderViewMode = "list",
   onFinderViewModeChange,
   finderStatusBarVisible = false,
@@ -645,7 +643,7 @@ export function MenuBar({
         onSave={() => focusedWindowId && onTextEditSave?.(focusedWindowId)}
         onDuplicate={() => focusedWindowId && onTextEditDuplicate?.(focusedWindowId)}
         onRename={() => setTextEditRenameOpen(true)}
-        renameDisabled={focusedTextEditFilePath.startsWith("/Users/alanagoyal/Projects/")}
+        renameDisabled={focusedTextEditFilePath.startsWith(`${PROJECTS_DIR}/`)}
       />
 
       <PreviewFileMenu
@@ -669,7 +667,6 @@ export function MenuBar({
         isOpen={openMenu === "notificationCenter"}
         onClose={closeMenu}
         onOpenMessagesConversation={onOpenMessagesConversation}
-        onOpenPodcastNotification={onOpenPodcastNotification}
       />
 
       <AboutDialog

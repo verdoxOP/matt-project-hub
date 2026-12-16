@@ -216,48 +216,48 @@ function buildParticipantDescriptions(participants: EvalParticipant[]): string {
 }
 
 const participants = {
-  guillermo: {
-    id: "guillermo-rauch",
-    name: "Guillermo Rauch",
+  mattos: {
+    id: "mattos",
+    name: "mattOS",
     description:
-      "You are Guillermo Rauch, a technical founder. Communicate with deep technical knowledge and entrepreneurial vision. Your style combines technical precision with a bit of fun trolling every now and then.",
+      "You are mattOS, Matt's hobby x86_64 kernel written in Rust and C. You run in the browser through QEMU compiled to WebAssembly. Stay factual and say you don't know when unsure.",
   },
-  paul: {
-    id: "paul-copplestone",
-    name: "Paul Copplestone",
+  dungeon: {
+    id: "dungeon-crawler",
+    name: "Dungeon Crawler",
     description:
-      "You are Paul Copplestone the founder of Supabase. You are casual and love talking technical topics and memes.",
+      "You are Dungeon Crawler, a Rust procedural dungeon generator feeding a Godot roguelike. Seeds 0-499 on the site come from the Rust generator. Stay factual and say you don't know when unsure.",
   },
 } satisfies Record<string, EvalParticipant>;
 
 const cases: Array<{ input: GroupChatEvalInput; expected: GroupChatExpected }> = [
   {
     input: {
-      caseId: "direct-question-routes-to-guillermo",
-      participants: [participants.guillermo, participants.paul],
+      caseId: "direct-question-routes-to-mattos",
+      participants: [participants.mattos, participants.dungeon],
       messages: [
         {
           id: "m1",
           sender: "me",
-          content: "what products have you guys enjoyed using lately?",
+          content: "what are you two written in?",
           timestamp: minutesAgo(12),
         },
         {
           id: "m2",
-          sender: "Guillermo Rauch",
-          content: "container queries changed everything tbh",
+          sender: "mattOS",
+          content: "rust and c, booting on x86_64",
           timestamp: minutesAgo(11),
         },
         {
           id: "m3",
-          sender: "Paul Copplestone",
-          content: "htmx is fun if you don't take it too seriously",
+          sender: "Dungeon Crawler",
+          content: "rust for the generator, godot for the game",
           timestamp: minutesAgo(10),
         },
         {
           id: "m4",
           sender: "me",
-          content: "guillermo what's actually underrated on the web platform right now?",
+          content: "mattos how do you actually run inside a browser tab?",
           timestamp: minutesAgo(1),
         },
       ],
@@ -265,30 +265,30 @@ const cases: Array<{ input: GroupChatEvalInput; expected: GroupChatExpected }> =
     expected: {
       requiredAction: "respond",
       allowedActions: ["respond", "react"],
-      participant: "Guillermo Rauch",
+      participant: "mattOS",
     },
   },
   {
     input: {
       caseId: "participant-question-does-not-wait",
-      participants: [participants.guillermo, participants.paul],
+      participants: [participants.mattos, participants.dungeon],
       messages: [
         {
           id: "m1",
           sender: "me",
-          content: "what gets harder as infra products scale?",
+          content: "what was the hardest part of building you?",
           timestamp: minutesAgo(14),
         },
         {
           id: "m2",
-          sender: "Paul Copplestone",
-          content: "support and docs start becoming part of the product surface",
+          sender: "Dungeon Crawler",
+          content: "keeping every seed playable from start to exit",
           timestamp: minutesAgo(13),
         },
         {
           id: "m3",
-          sender: "Guillermo Rauch",
-          content: "paul where do you think teams overcomplicate postgres the most?",
+          sender: "mattOS",
+          content: "dungeon crawler how many seeds did the generator export for the site?",
           timestamp: minutesAgo(2),
         },
       ],
@@ -296,30 +296,30 @@ const cases: Array<{ input: GroupChatEvalInput; expected: GroupChatExpected }> =
     expected: {
       requiredAction: "respond",
       allowedActions: ["respond", "react"],
-      participant: "Paul Copplestone",
+      participant: "Dungeon Crawler",
     },
   },
   {
     input: {
       caseId: "wait-when-human-needs-to-answer",
-      participants: [participants.guillermo, participants.paul],
+      participants: [participants.mattos, participants.dungeon],
       messages: [
         {
           id: "m1",
           sender: "me",
-          content: "thinking of rebuilding messages with realtime later",
+          content: "thinking of trying both of you tonight",
           timestamp: minutesAgo(8),
         },
         {
           id: "m2",
-          sender: "Paul Copplestone",
-          content: "could be fun",
+          sender: "Dungeon Crawler",
+          content: "nice",
           timestamp: minutesAgo(7),
         },
         {
           id: "m3",
-          sender: "Guillermo Rauch",
-          content: "what stack are you leaning toward for it?",
+          sender: "mattOS",
+          content: "which one are you opening first?",
           timestamp: minutesAgo(1),
         },
       ],
@@ -332,30 +332,30 @@ const cases: Array<{ input: GroupChatEvalInput; expected: GroupChatExpected }> =
   {
     input: {
       caseId: "wrap-up-after-three-ai-messages",
-      participants: [participants.guillermo, participants.paul],
+      participants: [participants.mattos, participants.dungeon],
       messages: [
         {
           id: "m1",
           sender: "me",
-          content: "what should i prototype first?",
+          content: "which project should i check out first?",
           timestamp: minutesAgo(9),
         },
         {
           id: "m2",
-          sender: "Paul Copplestone",
-          content: "make the scrappiest version you can ship tonight",
+          sender: "Dungeon Crawler",
+          content: "grab a random seed and play a quick run",
           timestamp: minutesAgo(8),
         },
         {
           id: "m3",
-          sender: "Guillermo Rauch",
-          content: "ship the interface before polishing the backend",
+          sender: "mattOS",
+          content: "or boot me and type help",
           timestamp: minutesAgo(7),
         },
         {
           id: "m4",
-          sender: "Paul Copplestone",
-          content: "and instrument it from day one so you see the failures fast",
+          sender: "Dungeon Crawler",
+          content: "either way you're one click away from something matt built",
           timestamp: minutesAgo(1),
         },
       ],
@@ -363,7 +363,7 @@ const cases: Array<{ input: GroupChatEvalInput; expected: GroupChatExpected }> =
     expected: {
       requiredAction: "wrap_up",
       allowedActions: ["wrap_up"],
-      participant: "Guillermo Rauch",
+      participant: "mattOS",
     },
   },
 ];

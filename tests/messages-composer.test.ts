@@ -66,7 +66,7 @@ async function mountComposer(isMobileView = false) {
       disabled: false,
       isMobileView,
       isNewChat: true,
-      recipients: [{ id: "ada", name: "Ada Lovelace" }],
+      recipients: [{ id: "dungeon", name: "Dungeon Crawler" }],
     });
   }
   await act(async () => { root.render(createElement(Composer)); });
@@ -115,14 +115,14 @@ test("composer reflects typing on mobile and sends without feeding resets back i
 test("composer preserves mentions, animation completion, emoji, undo and redo", async () => {
   const c = await mountComposer();
   try {
-    await act(async () => { c.editor.commands.insertContent("@Ad"); });
+    await act(async () => { c.editor.commands.insertContent("@Dungeo"); });
     await flush();
-    await act(async () => { c.editor.commands.insertContent("a"); });
+    await act(async () => { c.editor.commands.insertContent("n"); });
     await flush();
     const mention = c.element.querySelector<HTMLElement>('[data-type="mention"]');
     assert.ok(mention);
-    assert.equal(mention.dataset.id, "ada");
-    assert.equal(mention.textContent, "Ada");
+    assert.equal(mention.dataset.id, "dungeon");
+    assert.equal(mention.textContent, "Dungeon");
     assert.equal(mention.hasAttribute("onanimationend"), false);
     const animation = new dom.window.Event("animationend", { bubbles: true });
     Object.defineProperty(animation, "animationName", { value: "shimmer" });
@@ -189,7 +189,7 @@ test("composer pastes supported formatting without enabling v3 link or underline
 test("patched mergeAttributes does not serialize executable inherited attributes", () => {
   const input = JSON.parse('{"__proto__":{"src":"invalid:","onerror":"globalThis.compromised=true"},"class":"mention-node"}');
   const attributes = mergeAttributes(input);
-  const rendered = DOMSerializer.renderSpec(document, ["span", attributes, "Ada"]).dom as HTMLElement;
+  const rendered = DOMSerializer.renderSpec(document, ["span", attributes, "Dungeon"]).dom as HTMLElement;
   assert.equal(rendered.getAttribute("class"), "mention-node");
   assert.equal(rendered.hasAttribute("onerror"), false);
   assert.equal(rendered.hasAttribute("src"), false);

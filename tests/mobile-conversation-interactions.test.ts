@@ -13,26 +13,26 @@ import type { Conversation } from "../types/messages";
 const conversation: Conversation = {
   id: "conversation-1",
   name: "Design chat",
-  recipients: [{ id: "person-1", name: "Ada Lovelace" }],
+  recipients: [{ id: "person-1", name: "mattOS" }],
   lastMessageTime: "2026-07-27T12:00:00.000Z",
   unreadCount: 0,
   messages: [
     {
       id: "system",
-      content: "Ada joined the conversation",
+      content: "mattOS joined the conversation",
       sender: "system",
       timestamp: "2026-07-27T11:57:00.000Z",
     },
     {
       id: "empty",
       content: "   ",
-      sender: "Ada Lovelace",
+      sender: "mattOS",
       timestamp: "2026-07-27T11:58:00.000Z",
     },
     {
       id: "incoming",
       content: "Does this interaction feel native?",
-      sender: "Ada Lovelace",
+      sender: "mattOS",
       timestamp: "2026-07-27T11:59:00.000Z",
     },
     {

@@ -81,8 +81,8 @@ test("matchmaking uses a stricter abuse limit than active gameplay", () => {
 });
 
 test("visitor names are normalized and kept deliberately short", () => {
-  assert.equal(normalizePlayerName("  Alana   Goyal  "), "Alana Goyal");
-  assert.equal(isValidPlayerName("Alana"), true);
+  assert.equal(normalizePlayerName("  Matt   Nabbe  "), "Matt Nabbe");
+  assert.equal(isValidPlayerName("Matt"), true);
   assert.equal(isValidPlayerName(""), false);
   assert.equal(isValidPlayerName("a".repeat(21)), false);
   assert.equal(isValidPlayerName("hello\u0000world"), false);

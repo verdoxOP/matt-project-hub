@@ -22,7 +22,7 @@ export const SETTINGS_SEARCH_ITEMS: SettingsSearchItem[] = [
   { id: "focus-modes", label: "Focus Modes", category: "focus", panel: null, keywords: ["do not disturb", "sleep", "reduce interruptions", "notifications"] },
   { id: "about", label: "About This Mac", category: "general", panel: "about", keywords: ["macbook", "chip", "memory", "serial"] },
   { id: "storage", label: "Storage", category: "general", panel: "storage", keywords: ["disk", "space", "capacity"] },
-  { id: "personal-info", label: "Personal Information", category: "general", panel: "personal-info", keywords: ["apple account", "name", "birthday"] },
+  { id: "personal-info", label: "Personal Information", category: "general", panel: "personal-info", keywords: ["account", "name", "github", "matt", "nabbe"] },
 ];
 
 export function searchSettings(query: string): SettingsSearchItem[] {

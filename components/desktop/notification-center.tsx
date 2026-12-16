@@ -28,14 +28,12 @@ import { getThumbnailUrl } from "@/lib/photos/image-utils";
 import { getEventsForDay, formatEventTime } from "@/components/apps/calendar/utils";
 import { loadCalendars } from "@/components/apps/calendar/data";
 import { WeatherSceneEffects } from "@/components/apps/weather/weather-scene-effects";
-import { PodcastTweetCard } from "@/components/desktop/x-podcast-notification";
 import {
   buildOpenMeteoForecastUrl,
   getWeatherDescription,
   getWeatherIconName,
   getWeatherScene,
 } from "@/lib/weather";
-import { getPodcastNotificationPayload } from "@/lib/podcast-notification";
 import {
   dismissNotificationCenterItem,
   getUnreadMessagesNotification,
@@ -46,14 +44,12 @@ import {
 import { cn } from "@/lib/utils";
 import type { CalendarEvent } from "@/components/apps/calendar/types";
 import type { Conversation } from "@/types/messages";
-import type { PodcastNotificationPayload } from "@/types/desktop-notification";
 import type { Photo } from "@/types/photos";
 
 interface NotificationCenterProps {
   isOpen: boolean;
   onClose: () => void;
   onOpenMessagesConversation?: (conversationId: string) => void;
-  onOpenPodcastNotification?: (notification: PodcastNotificationPayload) => void;
 }
 
 const notificationCardClass = "mb-1.5 rounded-md p-3";
@@ -110,43 +106,6 @@ function ClearableCard({
         ✕
       </button>
     </div>
-  );
-}
-
-function PodcastNotificationWidget({
-  onActivate,
-  onOpen,
-}: {
-  onActivate: () => void;
-  onOpen?: (notification: PodcastNotificationPayload) => void;
-}) {
-  const notification = getPodcastNotificationPayload();
-
-  return (
-    <ClearableCard
-      clearLabel="Clear podcast notification"
-      itemId="podcast"
-      signature={notification.id}
-    >
-      <button
-        type="button"
-        className={`${clickableCardClass} w-full`}
-        onClick={() => {
-          if (onOpen) {
-            onOpen(notification);
-          } else {
-            window.open(notification.tweetUrl, "_blank", "noopener,noreferrer");
-          }
-          onActivate();
-        }}
-      >
-        <PodcastTweetCard
-          notification={notification}
-          compact
-          className="rounded-none border-0 bg-transparent p-0 shadow-none dark:bg-transparent"
-        />
-      </button>
-    </ClearableCard>
   );
 }
 
@@ -558,7 +517,6 @@ export function NotificationCenter({
   isOpen,
   onClose,
   onOpenMessagesConversation,
-  onOpenPodcastNotification,
 }: NotificationCenterProps) {
   const menuRef = useRef<HTMLDivElement>(null);
   useClickOutside(menuRef, onClose, isOpen);
@@ -636,10 +594,6 @@ export function NotificationCenter({
           <p className="text-2xl font-bold">{monthDay}</p>
         </div>
         <CalendarWidget onActivate={onClose} refreshKey={openRefreshKey} />
-        <PodcastNotificationWidget
-          onActivate={onClose}
-          onOpen={onOpenPodcastNotification}
-        />
         <MessagesWidget
           onActivate={onClose}
           refreshKey={openRefreshKey}

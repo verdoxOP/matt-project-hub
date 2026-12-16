@@ -3,8 +3,8 @@
 import { useRef, useState } from "react";
 import { Nav } from "./nav";
 import { Terminal } from "./terminal";
+import { HOME_DIR } from "@/lib/file-route-utils";
 
-const HOME_DIR = "/Users/alanagoyal";
 
 interface ITermAppProps {
   inShell?: boolean;

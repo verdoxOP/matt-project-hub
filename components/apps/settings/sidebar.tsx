@@ -82,7 +82,7 @@ const categories: { id: SettingsCategory; name: string; icon: React.ReactNode; i
   },
 ];
 
-const appleAccountKeywords = ["alana", "goyal", "apple", "account", "personal", "information", "name", "birthday"];
+const appleAccountKeywords = ["matt", "nabbe", "account", "personal", "information", "name", "github"];
 
 export function Sidebar({
   selectedCategory,
@@ -290,15 +290,15 @@ export function Sidebar({
                     )}
                   >
                     <Image
-                      src="/headshot.jpg"
-                      alt="Alana Goyal"
+                      src="/avatar.png"
+                      alt="Matt Nabbe"
                       width={48}
                       height={48}
                       className="rounded-full"
                     />
                     <div className="text-left">
-                      <div className="font-medium text-xs">Alana Goyal</div>
-                      <div className="text-[10px] text-muted-foreground">Apple Account</div>
+                      <div className="font-medium text-xs">Matt Nabbe</div>
+                      <div className="text-[10px] text-muted-foreground">Account</div>
                     </div>
                   </button>
                 </div>

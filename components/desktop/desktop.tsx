@@ -68,7 +68,6 @@ import { getNotesSelectedSlugMemory } from "@/lib/notes/selection-state";
 import { setUrl } from "@/lib/set-url";
 import { getShellUrlForApp } from "@/lib/shell-routing";
 import { fetchGitHubFileContent } from "@/lib/github-client";
-import type { PodcastNotificationPayload } from "@/types/desktop-notification";
 import type { MessagesNotificationPayload } from "@/types/messages/notification";
 import type { MessagesConversationSelectRequest } from "@/types/messages/selection";
 import { getAppById } from "@/lib/app-config";
@@ -937,10 +936,6 @@ function DesktopContent({
         clearTimeout(notificationTimeoutRef.current);
       }
     };
-  }, []);
-
-  const handlePodcastNotificationOpen = useCallback((notification: PodcastNotificationPayload) => {
-    window.open(notification.tweetUrl, "_blank", "noopener,noreferrer");
   }, []);
 
   const handleNotificationClick = useCallback((notification: MessagesNotificationPayload) => {

@@ -1,3 +1,4 @@
+import { siteConfig } from "@/config/site";
 import { getLocalPreviewAssetUrl, PROJECTS_DIR } from "@/lib/file-route-utils";
 
 export const PREVIEW_TITLE_BAR_HEIGHT = 44;
@@ -22,7 +23,7 @@ export function getPreviewMetadataFromPath(
     const parts = relativePath.split("/");
     const repo = parts[0];
     const repoPath = parts.slice(1).join("/");
-    const fileUrl = `https://raw.githubusercontent.com/alanagoyal/${repo}/main/${repoPath}`;
+    const fileUrl = `https://raw.githubusercontent.com/${siteConfig.githubUsername}/${repo}/main/${repoPath}`;
     return { fileUrl, fileType };
   }
 

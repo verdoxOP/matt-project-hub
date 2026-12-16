@@ -11,7 +11,7 @@ function readFile(path: string) {
 
 test("file reads preserve literal path segments through both urls", async (t) => {
   const fetch = t.mock.method(globalThis, "fetch", async (url: string) => {
-    const expected = "https://api.github.com/repos/alanagoyal/demo/contents/%20notes/a%23b%3Fc%2520%C3%A9.md%20";
+    const expected = "https://api.github.com/repos/verdoxOP/demo/contents/%20notes/a%23b%3Fc%2520%C3%A9.md%20";
     if (new URL(url).href !== expected) return new Response(null, { status: 404 });
     return Response.json({ encoding: "base64", content: Buffer.from("café").toString("base64") });
   });

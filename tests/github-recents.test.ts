@@ -19,7 +19,7 @@ test("the newest 50 files are independent of commit response order", async (t) =
     const { pathname } = new URL(input);
     if (pathname.endsWith("/events")) {
       return Response.json(revisions.map(head => ({
-        type: "PushEvent", repo: { name: "alanagoyal/demo" }, payload: { head },
+        type: "PushEvent", repo: { name: "verdoxOP/demo" }, payload: { head },
       })));
     }
     if (pathname.includes("/commits/")) {

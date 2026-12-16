@@ -1,6 +1,7 @@
 "use client";
 
 import { ChevronRight } from "lucide-react";
+import { siteConfig } from "@/config/site";
 
 interface Device {
   name: string;
@@ -9,12 +10,9 @@ interface Device {
 }
 
 const devices: Device[] = [
-  { name: "Alana's MacBook Air", model: "This MacBook Air", type: "macbook" },
-  { name: "Alana's iPhone 16 Pro", model: "iPhone 16 Pro", type: "iphone" },
-  { name: "Alana's iPad", model: "iPad Air", type: "ipad" },
-  { name: "Family Room", model: "Apple TV", type: "apple-tv" },
-  { name: "Entertainment Room", model: "Apple TV", type: "apple-tv" },
-  { name: "Bedroom", model: "Apple TV", type: "apple-tv" },
+  { name: "matt's desktop", model: "This computer", type: "macbook" },
+  { name: "matt's laptop", model: "Laptop", type: "macbook" },
+  { name: "matt's phone", model: "Phone", type: "iphone" },
 ];
 
 function DeviceIcon({ type }: { type: Device["type"] }) {
@@ -84,21 +82,29 @@ export function PersonalInfoPanel() {
       <div className="rounded-xl bg-muted/50 overflow-hidden">
         <div className="divide-y divide-border/50">
           <a
-            href="https://x.com/alanaagoyal"
+            href={siteConfig.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center justify-between px-4 py-3 can-hover:hover:bg-muted/50 transition-colors cursor-pointer"
           >
             <span className="text-xs">Name</span>
             <div className="flex items-center gap-1 text-muted-foreground">
-              <span className="text-xs">Alana Goyal</span>
+              <span className="text-xs">Matt Nabbe</span>
               <ChevronRight className="w-4 h-4" />
             </div>
           </a>
-          <div className="flex items-center justify-between px-4 py-3">
-            <span className="text-xs">Birthday</span>
-            <span className="text-xs text-muted-foreground">1/12/1996</span>
-          </div>
+          <a
+            href={siteConfig.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-between px-4 py-3 can-hover:hover:bg-muted/50 transition-colors cursor-pointer"
+          >
+            <span className="text-xs">GitHub</span>
+            <div className="flex items-center gap-1 text-muted-foreground">
+              <span className="text-xs">{siteConfig.githubUsername}</span>
+              <ChevronRight className="w-4 h-4" />
+            </div>
+          </a>
         </div>
       </div>
 

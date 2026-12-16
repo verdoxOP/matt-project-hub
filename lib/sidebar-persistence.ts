@@ -59,7 +59,7 @@ type StorageArea = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 // Finder Persistence
 // ============================================================================
 
-// Path persistence for full navigation path (e.g., /Users/alanagoyal/Projects/repo/folder)
+// Path persistence for full navigation path (e.g., /home/matt/Projects/repo/folder)
 export function loadFinderPath(): string | null {
   if (typeof window === "undefined") return null;
   try {

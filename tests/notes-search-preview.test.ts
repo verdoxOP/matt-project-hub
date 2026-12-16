@@ -73,7 +73,7 @@ test("searches visible note text instead of hidden Markdown link targets", () =>
   const visibleMatch = makeNote({
     id: "visible-match",
     slug: "visible-match",
-    content: "My name is Alana",
+    content: "My name is Matt",
   });
 
   assert.deepEqual(

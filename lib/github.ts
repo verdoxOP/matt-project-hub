@@ -1,5 +1,7 @@
+import { siteConfig } from "@/config/site";
+
 // Public repository browsing deliberately uses unauthenticated requests.
-const GITHUB_USERNAME = "alanagoyal";
+const GITHUB_USERNAME = siteConfig.githubUsername;
 const CACHE_TTL_REPOS = 60 * 60 * 1000; // 1 hour
 const CACHE_TTL_TREES = 2 * 60 * 60 * 1000; // 2 hours
 const CACHE_TTL_FILES = 2 * 60 * 60 * 1000; // 2 hours

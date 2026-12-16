@@ -14,11 +14,10 @@ import {
   getFinderProjectRootTarget,
 } from "@/lib/finder-path";
 import { getPreviewMetadataFromPath } from "@/lib/preview-utils";
+import { HOME_DIR, PROJECTS_DIR, WELCOME_DOCUMENT } from "@/lib/file-route-utils";
 
-const USERNAME = "alanagoyal";
-const HOSTNAME = "Alanas-MacBook-Air";
-const HOME_DIR = "/Users/alanagoyal";
-const PROJECTS_DIR = "/Users/alanagoyal/Projects";
+const USERNAME = "matt";
+const HOSTNAME = "mattos";
 
 // Storage key for persisting terminal state
 const ITERM_STORAGE_KEY = "iterm-terminal-state";
@@ -126,20 +125,27 @@ interface FileNode {
 
 // Base file system (static content)
 const BASE_FILE_SYSTEM: Record<string, FileNode> = {
-  "/": { type: "dir", contents: ["Users", "Applications", "System", "Library"] },
-  "/Users": { type: "dir", contents: ["alanagoyal", "Shared"] },
-  "/Users/alanagoyal": { type: "dir", contents: ["Desktop", "Documents", "Downloads", "Projects"] },
-  "/Users/alanagoyal/Desktop": { type: "dir", contents: ["hello.md"] },
-  "/Users/alanagoyal/Desktop/hello.md": {
+  "/": { type: "dir", contents: ["home", "etc", "usr"] },
+  "/home": { type: "dir", contents: ["matt"] },
+  [HOME_DIR]: { type: "dir", contents: ["Desktop", "Documents", "Downloads", "Projects"] },
+  [`${HOME_DIR}/Desktop`]: { type: "dir", contents: ["avatar.png", "hello.md"] },
+  [`${HOME_DIR}/Desktop/hello.md`]: {
+    type: "file",
+    content: WELCOME_DOCUMENT,
+  },
+  [`${HOME_DIR}/Desktop/avatar.png`]: { type: "file" },
+  [`${HOME_DIR}/Documents`]: { type: "dir", contents: ["hello.md"] },
+  [`${HOME_DIR}/Documents/hello.md`]: {
     type: "file",
     content: "hello world!",
   },
-  "/Users/alanagoyal/Documents": { type: "dir", contents: [] },
-  "/Users/alanagoyal/Downloads": { type: "dir", contents: [] },
-  "/Users/alanagoyal/Projects": { type: "dir", contents: [] }, // Dynamic from GitHub
-  "/Applications": { type: "dir", contents: ["iTerm.app", "Safari.app", "Notes.app", "Messages.app"] },
-  "/System": { type: "dir", contents: ["Library"] },
-  "/Library": { type: "dir", contents: ["Fonts", "Preferences"] },
+  [`${HOME_DIR}/Downloads`]: { type: "dir", contents: [] },
+  [PROJECTS_DIR]: { type: "dir", contents: [] }, // Dynamic from GitHub
+  "/etc": { type: "dir", contents: ["hostname"] },
+  "/etc/hostname": { type: "file", content: HOSTNAME },
+  "/usr": { type: "dir", contents: ["bin", "share"] },
+  "/usr/bin": { type: "dir", contents: [] },
+  "/usr/share": { type: "dir", contents: [] },
 };
 
 // Text file extensions that should open in TextEdit
@@ -433,6 +439,10 @@ export function Terminal({
         }
         if (staticFile?.type === "dir") {
           output = `cat: ${args[0]}: Is a directory`;
+          break;
+        }
+        if (staticFile?.type === "file") {
+          output = `cat: ${args[0]}: binary file, try open ${args[0]}`;
           break;
         }
 

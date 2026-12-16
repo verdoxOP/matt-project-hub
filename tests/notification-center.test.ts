@@ -57,11 +57,11 @@ test("notification-center dismissal tolerates unavailable browser storage", () =
   };
 
   assert.equal(
-    isNotificationCenterItemDismissed(storage, "podcast", "episode-1"),
+    isNotificationCenterItemDismissed(storage, "calendar", "event-1"),
     false
   );
   assert.doesNotThrow(() =>
-    dismissNotificationCenterItem(storage, "podcast", "episode-1")
+    dismissNotificationCenterItem(storage, "calendar", "event-1")
   );
 });
 

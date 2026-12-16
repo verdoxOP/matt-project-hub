@@ -10,14 +10,14 @@ import type { Conversation } from "../types/messages";
 const conversations: Conversation[] = [
   {
     id: "read",
-    recipients: [{ id: "person-1", name: "Ada Lovelace" }],
+    recipients: [{ id: "person-1", name: "mattOS" }],
     messages: [],
     lastMessageTime: "2026-08-05T12:00:00.000Z",
     unreadCount: 0,
   },
   {
     id: "unread",
-    recipients: [{ id: "person-2", name: "Grace Hopper" }],
+    recipients: [{ id: "person-2", name: "CyberPet" }],
     messages: [],
     lastMessageTime: "2026-08-05T12:01:00.000Z",
     unreadCount: 3,

@@ -13,11 +13,11 @@ function WifiSignal({ className }: { className?: string }) {
 }
 
 const knownNetworks = [
-  { name: "basecase", connected: true },
+  { name: "mattos-net", connected: true },
 ];
 
 const personalHotspots = [
-  { name: "alana's iphone" },
+  { name: "matt's phone" },
 ];
 
 const otherNetworks = [

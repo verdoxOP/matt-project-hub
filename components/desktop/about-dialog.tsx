@@ -179,8 +179,15 @@ export function AboutDialog({
 
           {app && (
             <p className="text-xs leading-[1.35] text-zinc-400 dark:text-white/50">
-              <span className="block">Built by Alana Goyal</span>
-              <span className="block">Using {app.provenance.agent}</span>
+              {app.provenance.agent === "Matt" ? (
+                <span className="block">Built by Matt Nabbe</span>
+              ) : (
+                <>
+                  <span className="block">Adapted by Matt Nabbe</span>
+                  <span className="block">Based on alanagoyal.com</span>
+                  <span className="block">Using {app.provenance.agent}</span>
+                </>
+              )}
               <span className="block">Circa {app.provenance.circa}</span>
             </p>
           )}

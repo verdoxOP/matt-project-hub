@@ -41,7 +41,7 @@ test("Finder defaults match the indicated column and reverse on first click", ()
     key: "date", direction: "ascending",
   });
 
-  for (const path of ["applications", "/Users/alana/Documents", "trash"]) {
+  for (const path of ["applications", "/home/matt/Documents", "trash"]) {
     const folderSort = getDefaultFinderSort(path);
     assert.deepEqual(folderSort, { key: "name", direction: "ascending" });
     assert.deepEqual(

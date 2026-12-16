@@ -1,6 +1,7 @@
 export const siteConfig = {
-  name: "alana goyal",
-  title: "alana goyal",
-  url: "https://alanagoyal.com",
+  name: "matt nabbe",
+  title: "matt nabbe",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  githubUsername: "verdoxOP",
+  githubUrl: "https://github.com/verdoxOP",
 };
-
