@@ -1,6 +1,5 @@
 import { cache } from "react";
 import { createClient as createServerClient } from "@/utils/supabase/server";
-import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 import { redirect } from "next/navigation";
 import { Metadata } from "next";
 import { siteConfig } from "@/config/site";
@@ -19,30 +18,9 @@ const getNote = cache(async (slug: string) => {
   return note;
 });
 
-// Dynamically determine if this is a user note
-export async function generateStaticParams() {
-  const supabase = createSupabaseClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-    {
-      auth: {
-        persistSession: false,
-        autoRefreshToken: false,
-      },
-    }
-  );
-  const { data: posts } = await supabase
-    .from("notes")
-    .select("slug")
-    .eq("public", true);
-
-  return (posts ?? []).map(({ slug }) => ({
-    slug,
-  }));
-}
-
-// Use dynamic rendering for non-public notes
-export const dynamicParams = true;
+// Reads cookies (Supabase client) and request headers (mobile detection), so
+// every note is rendered per request. Public and session notes share this path.
+export const dynamic = "force-dynamic";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
