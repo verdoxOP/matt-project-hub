@@ -1,37 +1,22 @@
-/**
- * @type {import('next').NextConfig}
- *
- * Routing behavior:
- * - /                    → shows desktop with saved session state (default layout for new visitors)
- * - /notes               → on desktop: notes focused (selection resolved client-side)
- *                          on mobile: shows sidebar (no redirect)
- * - /notes/{slug}        → shows the note (notes focused)
- * - /{app}               → shows default desktop with that app focused
- * - /notes/{invalid}     → redirects to /notes/error
- * - /{legacy-slug}       → redirects to /notes/{legacy-slug} (server-side, permanent)
- * - /{other}             → 404
- */
-
-// Extract Supabase hostname from environment variable
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const supabaseHostname = supabaseUrl ? new URL(supabaseUrl).hostname : null;
-
+/** @type {import('next').NextConfig} */
 const nextConfig = {
-  images: {
-    remotePatterns: [
-      // Supabase Storage for photos
-      ...(supabaseHostname ? [{
-        protocol: "https",
-        hostname: supabaseHostname,
-        pathname: "/storage/v1/object/public/**",
-      }] : []),
-    ],
+  // links into the old desktop version of the site
+  async redirects() {
+    return [
+      { source: "/mattos", destination: "/projects/mattos", permanent: true },
+      { source: "/dungeon", destination: "/projects/procedural-dungeon", permanent: true },
+      { source: "/hyprland-inspector", destination: "/projects/hyprland-inspector", permanent: true },
+      { source: "/cyberpet", destination: "/projects/cyberpet", permanent: true },
+      { source: "/notes/:path*", destination: "/", permanent: true },
+      { source: "/notes", destination: "/", permanent: true },
+    ];
   },
   async headers() {
     return [
       {
-        // Cross-origin isolation: QEMU Wasm (mattOS app) needs SharedArrayBuffer for its threads.
-        // credentialless keeps no-cors third-party media (music previews) working.
+        // Cross-origin isolation: the mattOS demo runs QEMU compiled to Wasm,
+        // which needs SharedArrayBuffer for its threads. `credentialless`
+        // keeps ordinary cross-origin images and links working.
         source: "/:path*",
         headers: [
           { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
@@ -42,37 +27,10 @@ const nextConfig = {
         source: "/qemu/:file*",
         headers: [{ key: "Cache-Control", value: "public, max-age=86400" }],
       },
-    ];
-  },
-  async rewrites() {
-    return [];
-  },
-  async redirects() {
-    // Legacy note slugs that were publicly shared before /notes/* prefix was added.
-    // These are permanent (308) redirects so browsers cache them.
-    const legacyNoteSlugs = [
-      'quick-links',
-      'principles',
-      'on-repeat',
-      'fav-blogs',
-      'bookmarks',
-      'about-me',
-      'cool-websites',
-      'groceries',
-      'fav-spots',
-      'inspo',
-      'how-this-works',
-      'reading-list',
-      'fav-products',
-    ];
-
-    return [
-      // Legacy note slugs redirect to /notes/*
-      ...legacyNoteSlugs.map((slug) => ({
-        source: `/${slug}`,
-        destination: `/notes/${slug}`,
-        permanent: true,
-      })),
+      {
+        source: "/dungeon/:file*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400" }],
+      },
     ];
   },
 };

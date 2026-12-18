@@ -1,29 +1,15 @@
-import { createClient } from '@/utils/supabase/server'
-import { MetadataRoute } from 'next'
+import type { MetadataRoute } from "next";
+import { PROJECTS } from "@/lib/projects";
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-    const supabase = await createClient();
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://matt-project-hub.vercel.app";
 
-    const { data: notes } = await supabase
-        .from('notes')
-        .select('slug, created_at')
-        .eq('public', true)
-        .order('created_at', { ascending: false });
-
-    const notesUrls = notes?.map((note) => ({
-        url: `${process.env.NEXT_PUBLIC_SITE_URL}/notes/${note.slug}`,
-        lastModified: new Date(note.created_at),
-    })) || [];
-
-    return [
-        {
-            url: process.env.NEXT_PUBLIC_SITE_URL!,
-            lastModified: new Date(),
-        },
-        {
-            url: `${process.env.NEXT_PUBLIC_SITE_URL}/notes`,
-            lastModified: new Date(),
-        },
-        ...notesUrls
-    ]
+export default function sitemap(): MetadataRoute.Sitemap {
+  return [
+    { url: siteUrl, changeFrequency: "monthly", priority: 1 },
+    ...PROJECTS.map((project) => ({
+      url: `${siteUrl}/projects/${project.slug}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+  ];
 }

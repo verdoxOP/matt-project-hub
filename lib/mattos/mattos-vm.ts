@@ -127,10 +127,10 @@ let charWidthEm = 0.6;
 
 // xterm needs a real family name (not a CSS var) and the font loaded before it measures glyphs
 async function resolveTerminalFont(container: HTMLElement): Promise<void> {
-  const geistMono = getComputedStyle(container).getPropertyValue("--font-geist-mono").trim();
-  if (geistMono) {
-    fontFamily = `${geistMono}, ${fontFamily}`;
-    await document.fonts.load(`16px ${geistMono}`).catch(() => undefined);
+  const siteMono = getComputedStyle(container).getPropertyValue("--font-mono").trim();
+  if (siteMono) {
+    fontFamily = siteMono;
+    await document.fonts.load(`16px ${siteMono}`).catch(() => undefined);
   }
   const context = document.createElement("canvas").getContext("2d");
   if (context) {
@@ -170,7 +170,7 @@ async function createTerminal(container: HTMLElement): Promise<{ terminal: Termi
     lineHeight: LINE_HEIGHT,
     scrollback: 2000,
     theme: {
-      background: "#0a0a0b",
+      background: "#0d1219",
       foreground: "#d4d4d8",
       cursor: "#ededed",
       cursorAccent: "#0a0a0b",
