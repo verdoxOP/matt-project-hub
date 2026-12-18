@@ -10,8 +10,19 @@ import "./shell.css";
 const SEEN_KEY = "hypr-hotkeys-seen";
 
 // shown once per browser so visitors learn the binds
+function modHint(isImmersive: boolean, isKeyboardLocked: boolean): string {
+  if (isKeyboardLocked) {
+    return "Immersive mode: Mod is the Windows key (Alt works too). Hold Esc to leave.";
+  }
+  if (isImmersive) {
+    return "Fullscreen, but this browser can't capture the Windows key. Mod is Alt.";
+  }
+  return "Mod is Alt. Your OS keeps the Windows key, unless you go immersive.";
+}
+
 export function HotkeyOverlay() {
-  const { isHotkeysOpen, setHotkeysOpen } = useHypr();
+  const { isHotkeysOpen, setHotkeysOpen, isImmersive, isKeyboardLocked, toggleImmersive } =
+    useHypr();
 
   useEffect(() => {
     try {
@@ -63,7 +74,19 @@ export function HotkeyOverlay() {
         onMouseDown={(e) => e.stopPropagation()}
       >
         <h2 className="text-[14px] font-medium">Keyboard shortcuts</h2>
-        <p className="mt-0.5 text-[12px] text-[#8b8b90]">Mod is Alt in the browser.</p>
+        <p className="mt-0.5 text-[12px] text-[#8b8b90]">{modHint(isImmersive, isKeyboardLocked)}</p>
+        {!isImmersive && (
+          <button
+            type="button"
+            onClick={() => {
+              setHotkeysOpen(false);
+              toggleImmersive();
+            }}
+            className="mt-3 w-full rounded-md border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[12px] text-[#ededed] transition-colors can-hover:hover:bg-white/[0.08]"
+          >
+            Go immersive (fullscreen, Windows key works)
+          </button>
+        )}
 
         <ul className="mt-4 divide-y divide-white/[0.06]">
           {HYPR_BINDS.map((bind) => (

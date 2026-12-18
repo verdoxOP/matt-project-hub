@@ -42,7 +42,8 @@ export const HYPR_CONFIG = {
   },
   // windows rendered by their own components (document apps): they float and are pinned
   nativeFloatingApps: ["textedit", "preview"],
-  // Super is captured by most host OSes, so the web shell uses Alt as $mainMod
+  // Super is captured by the host OS, so the web shell uses Alt as $mainMod.
+  // In immersive mode (fullscreen + keyboard lock) Super works as well.
   modKey: "Alt" as const,
   terminalAppId: "iterm",
   fileManagerAppId: "finder",
@@ -66,7 +67,7 @@ export const HYPR_BINDS: HyprBind[] = [
   { keys: ["Mod", "Shift", "H J K L"], description: "Swap window" },
   { keys: ["Mod", "1 – 9"], description: "Go to workspace" },
   { keys: ["Mod", "Shift", "1 – 9"], description: "Move to workspace" },
-  { keys: ["Mod", "Tab"], description: "Cycle windows" },
+  { keys: ["Mod", "`"], description: "Cycle windows" },
   { keys: ["Mod", "Drag"], description: "Move floating window" },
   { keys: ["Mod", "Shift", "/"], description: "Show hotkeys" },
 ];

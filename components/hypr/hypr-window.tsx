@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { useWindowManager } from "@/lib/window-context";
 import { WindowFocusProvider } from "@/lib/window-focus-context";
 import { useHypr } from "@/lib/hypr/hypr-context";
+import { isModPressed } from "@/lib/hypr/immersive";
 import { HYPR_CONFIG } from "@/lib/hypr/hypr-config";
 import type { Position, Size, WindowState } from "@/types/window";
 import { cn } from "@/lib/utils";
@@ -41,7 +42,8 @@ export function HyprWindow({
   controlledHandlers,
 }: HyprWindowProps) {
   const { getWindow, minimizeWindow } = useWindowManager();
-  const { getFrame, focusedId, focusWindowById, closeWindowById, moveFloating } = useHypr();
+  const { getFrame, focusedId, focusWindowById, closeWindowById, moveFloating, isKeyboardLocked } =
+    useHypr();
   const innerRef = useRef<HTMLDivElement>(null);
   const [isDragging, setIsDragging] = useState(false);
 
@@ -71,9 +73,9 @@ export function HyprWindow({
   const close = controlledHandlers ? controlledHandlers.closeWindow : () => closeWindowById(windowId);
   const minimize = controlledHandlers ? controlledHandlers.minimizeWindow : () => minimizeWindow(appId);
 
-  // bindm = $mainMod, mouse:272, movewindow — Alt+drag moves floating windows
+  // bindm = $mainMod, mouse:272, movewindow — Mod+drag moves floating windows
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!frame?.isFloating || !e.altKey || e.button !== 0) {
+    if (!frame?.isFloating || !isModPressed(e, isKeyboardLocked) || e.button !== 0) {
       return;
     }
     e.preventDefault();

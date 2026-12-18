@@ -13,6 +13,13 @@ import { useWindowManager, getAppIdFromWindowId } from "@/lib/window-context";
 import { getAppById } from "@/lib/app-config";
 import { HYPR_CONFIG } from "./hypr-config";
 import {
+  enterImmersive,
+  exitImmersive,
+  isImmersiveFullscreen,
+  isModPressed,
+  releaseKeyboardLock,
+} from "./immersive";
+import {
   computeLayout,
   insertLeaf,
   leafIds,
@@ -65,6 +72,11 @@ interface HyprContextValue {
   isHotkeysOpen: boolean;
   setLauncherOpen: (open: boolean) => void;
   setHotkeysOpen: (open: boolean) => void;
+  /** fullscreen page (immersive mode) */
+  isImmersive: boolean;
+  /** keyboard lock active: the Windows/Super key works as $mainMod */
+  isKeyboardLocked: boolean;
+  toggleImmersive: () => void;
   isTiledApp: (windowId: string) => boolean;
   getFrame: (windowId: string) => HyprWindowFrame | null;
   focusWindowById: (windowId: string) => void;
@@ -153,6 +165,8 @@ export function HyprProvider({ children, onLaunchApp }: HyprProviderProps) {
   const activeWorkspaceRef = useRef(1);
   const [isLauncherOpen, setLauncherOpen] = useState(false);
   const [isHotkeysOpen, setHotkeysOpen] = useState(false);
+  const [isImmersive, setImmersive] = useState(false);
+  const [isKeyboardLocked, setKeyboardLocked] = useState(false);
 
   const knownIdsRef = useRef<Set<string>>(new Set());
   const lastFocusByWorkspaceRef = useRef<Record<number, string>>({});
@@ -558,7 +572,35 @@ export function HyprProvider({ children, onLaunchApp }: HyprProviderProps) {
     }
   }, [focusedId, rawFocusedId, activeWorkspace, layout.assignments, focusWindowById]);
 
-  // --- Keybinds ($mainMod = Alt). e.code keeps binds working with any keyboard layout
+  // --- Immersive mode (fullscreen + keyboard lock)
+  useEffect(() => {
+    const sync = () => {
+      const active = isImmersiveFullscreen();
+      setImmersive(active);
+      if (!active) {
+        // leaving fullscreen (button, held Esc, F11) also drops the lock
+        releaseKeyboardLock();
+        setKeyboardLocked(false);
+      }
+    };
+    document.addEventListener("fullscreenchange", sync);
+    return () => document.removeEventListener("fullscreenchange", sync);
+  }, []);
+
+  const toggleImmersive = useCallback(() => {
+    if (isImmersiveFullscreen()) {
+      exitImmersive().catch(() => {});
+      return;
+    }
+    enterImmersive()
+      .then((locked) => setKeyboardLocked(locked))
+      .catch(() => {
+        // fullscreen refused (iframe policy, no user gesture): stay windowed
+      });
+  }, []);
+
+  // --- Keybinds. $mainMod is Alt, plus the Windows key in immersive mode.
+  // e.code keeps binds working with any keyboard layout
   useEffect(() => {
     const directionFor: Record<string, FocusDirection> = {
       KeyH: "left",
@@ -572,7 +614,13 @@ export function HyprProvider({ children, onLaunchApp }: HyprProviderProps) {
     };
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (!e.altKey || e.ctrlKey || e.metaKey || isLauncherOpen) {
+      // A lone Alt tap focuses the browser menu bar on Windows, which then eats
+      // the next key. A lone Windows key (when locked) would open the Start menu.
+      if ((e.key === "Alt" && !e.ctrlKey) || (e.key === "Meta" && isKeyboardLocked)) {
+        e.preventDefault();
+        return;
+      }
+      if (!isModPressed(e, isKeyboardLocked) || isLauncherOpen) {
         return;
       }
       const run = (action: () => void) => {
@@ -637,7 +685,9 @@ export function HyprProvider({ children, onLaunchApp }: HyprProviderProps) {
             run(() => togglesplit(focusedId));
           }
           break;
+        // Alt+Tab belongs to the OS outside immersive mode, so ` cycles too
         case "Tab":
+        case "Backquote":
           run(() => {
             const ids = windowsOnActiveWorkspace;
             if (ids.length === 0) {
@@ -655,6 +705,7 @@ export function HyprProvider({ children, onLaunchApp }: HyprProviderProps) {
   }, [
     focusedId,
     isLauncherOpen,
+    isKeyboardLocked,
     windowsOnActiveWorkspace,
     movetoworkspace,
     switchWorkspace,
@@ -690,6 +741,9 @@ export function HyprProvider({ children, onLaunchApp }: HyprProviderProps) {
       isHotkeysOpen,
       setLauncherOpen,
       setHotkeysOpen,
+      isImmersive,
+      isKeyboardLocked,
+      toggleImmersive,
       isTiledApp: (windowId: string) => !isNativeFloating(windowId),
       getFrame,
       focusWindowById,
@@ -706,6 +760,9 @@ export function HyprProvider({ children, onLaunchApp }: HyprProviderProps) {
       windowsOnActiveWorkspace,
       isLauncherOpen,
       isHotkeysOpen,
+      isImmersive,
+      isKeyboardLocked,
+      toggleImmersive,
       getFrame,
       focusWindowById,
       closeWindowById,

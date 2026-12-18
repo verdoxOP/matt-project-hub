@@ -23,9 +23,10 @@ const STATUS_LABEL: Record<BuildStatus, string> = {
 // window-level keydown listeners never fire. Alt combos are the shell's
 // $mainMod binds: forward them to the parent window and swallow them in the
 // game only if the shell actually handled them. Everything else stays in the game.
+// Windows-key combos are forwarded too: in immersive mode they are $mainMod.
 function forwardAltKeys(frameWindow: Window): () => void {
   const handleKeyDown = (event: KeyboardEvent) => {
-    if (!event.altKey) {
+    if (!event.altKey && !event.metaKey && event.key !== "Alt") {
       return;
     }
     const forwarded = new KeyboardEvent("keydown", {

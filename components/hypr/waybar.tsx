@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Search, Command, Wifi, Volume2 } from "lucide-react";
+import { Search, Command, Wifi, Volume2, Expand, Shrink } from "lucide-react";
 import { useHypr } from "@/lib/hypr/hypr-context";
 import { HYPR_CONFIG, THEME } from "@/lib/hypr/hypr-config";
 import { shellFontVars } from "@/lib/hypr/shell-fonts";
@@ -57,6 +57,9 @@ export function Waybar({ hostname = "mattOS" }: WaybarProps) {
     titleFor,
     setLauncherOpen,
     setHotkeysOpen,
+    isImmersive,
+    isKeyboardLocked,
+    toggleImmersive,
   } = useHypr();
   const now = useClock();
 
@@ -126,7 +129,23 @@ export function Waybar({ hostname = "mattOS" }: WaybarProps) {
       <div className="flex shrink-0 items-center gap-0.5">
         <IconButton title="Launcher (Mod+R)" onClick={() => setLauncherOpen(true)}>
           <Search size={14} strokeWidth={1.75} />
-          <span className="shell-mono hidden text-[11px] text-[#55555a] md:inline">Alt R</span>
+          <span className="shell-mono hidden text-[11px] text-[#55555a] md:inline">
+            {isKeyboardLocked ? "Win R" : "Alt R"}
+          </span>
+        </IconButton>
+        <IconButton
+          title={
+            isImmersive
+              ? "Leave immersive mode (or hold Esc)"
+              : "Immersive mode: fullscreen, and the Windows key works as Mod"
+          }
+          onClick={toggleImmersive}
+        >
+          {isImmersive ? (
+            <Shrink size={14} strokeWidth={1.75} />
+          ) : (
+            <Expand size={14} strokeWidth={1.75} />
+          )}
         </IconButton>
         <IconButton title="Hotkeys (Mod+Shift+/)" onClick={() => setHotkeysOpen(true)}>
           <Command size={14} strokeWidth={1.75} />
