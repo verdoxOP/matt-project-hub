@@ -8,12 +8,13 @@ import { useSystemSettings } from "@/lib/system-settings-context";
 import { RecentsProvider, useRecents } from "@/lib/recents-context";
 import { FileMenuProvider } from "@/lib/file-menu-context";
 import dynamic from "next/dynamic";
-import { HyprWindow as Window } from "@/components/hypr/hypr-window";
-import { HyprProvider } from "@/lib/hypr/hypr-context";
-import { Waybar } from "@/components/hypr/waybar";
-import { Launcher } from "@/components/hypr/launcher";
-import { HotkeyOverlay } from "@/components/hypr/hotkey-overlay";
-import { ShellBackdrop } from "@/components/hypr/shell-backdrop";
+import { PlasmaWindow as Window } from "@/components/plasma/plasma-window";
+import { PlasmaProvider } from "@/lib/plasma/plasma-context";
+import { Panel } from "@/components/plasma/panel";
+import { Kickoff } from "@/components/plasma/kickoff";
+import { KRunner } from "@/components/plasma/krunner";
+import { ShortcutsDialog } from "@/components/plasma/shortcuts-dialog";
+import { DesktopIcons } from "@/components/plasma/desktop-icons";
 import { DesktopNotificationBanner } from "./messages-notification-banner";
 import {
   ContextMenu,
@@ -44,7 +45,6 @@ import { LockScreen } from "./lock-screen";
 import { SleepOverlay } from "./sleep-overlay";
 import { ShutdownOverlay } from "./shutdown-overlay";
 import { RestartOverlay } from "./restart-overlay";
-import { getWallpaperPath } from "@/lib/os-versions";
 import type { SettingsPanel, SettingsCategory } from "@/components/apps/settings/settings-app";
 import {
   cacheTextEditContent,
@@ -239,7 +239,7 @@ function DesktopContent({
     updateWindowMetadata,
     getWindowsByApp,
   } = useWindowManager();
-  const { focusMode, currentOS, wallpaperUrl } = useSystemSettings();
+  const { focusMode, wallpaperUrl } = useSystemSettings();
   const { addRecent, renameRecent, touchRecent } = useRecents();
 
   const [mode, setMode] = useState<DesktopMode>("active");
@@ -988,35 +988,39 @@ function DesktopContent({
   }, []);
 
   return (
-    <HyprProvider onLaunchApp={handleLaunchApp}>
+    <PlasmaProvider onLaunchApp={handleLaunchApp}>
     <div className="fixed inset-0" data-shell="desktop">
       <ContextMenu>
         <ContextMenuTrigger asChild>
           <div className="absolute inset-0" data-desktop-wallpaper>
-            <Image
-              src={wallpaperUrl ?? getWallpaperPath(currentOS.id)}
-              alt="Desktop wallpaper"
-              fill
-              className="object-cover"
-              priority
-              quality={75}
-            />
+            {wallpaperUrl ? (
+              <Image
+                src={wallpaperUrl}
+                alt="Desktop wallpaper"
+                fill
+                className="object-cover"
+                priority
+                quality={75}
+              />
+            ) : (
+              <div aria-label="Desktop wallpaper" role="img" className="plasma-wallpaper absolute inset-0" />
+            )}
           </div>
         </ContextMenuTrigger>
         <ContextMenuContent
           data-desktop-context-menu
-          className="min-w-0 w-max rounded-lg border-black/10 bg-white/95 p-0 py-1 text-xs shadow-2xl backdrop-blur-xl dark:border-white/10 dark:bg-zinc-800/95"
+          className="plasma-ui min-w-0 w-max rounded-md border-white/15 bg-[#202326]/95 p-1 text-[13px] text-[#fcfcfc] shadow-2xl backdrop-blur-xl"
         >
           <ContextMenuItem
             onSelect={handleOpenWallpaperSettings}
-            className="rounded-none px-3 py-1.5 text-xs focus:bg-blue-500 focus:text-white can-hover:hover:bg-blue-500 can-hover:hover:text-white"
+            className="rounded px-3 py-1.5 text-[13px] focus:bg-[#3daee9]/30 focus:text-white can-hover:hover:bg-[#3daee9]/30 can-hover:hover:text-white"
           >
-            Change Wallpaper…
+            Configure Desktop and Wallpaper…
           </ContextMenuItem>
         </ContextMenuContent>
       </ContextMenu>
-      <ShellBackdrop />
-      <Waybar hostname="mattOS" />
+      {isActive && <DesktopIcons />}
+      <Panel />
 
       {isActive && (
         <>
@@ -1204,8 +1208,14 @@ function DesktopContent({
             })}
 
           <CyberPet />
-          <Launcher />
-          <HotkeyOverlay />
+          <Kickoff
+            onLock={handleLockScreen}
+            onSleep={handleSleep}
+            onRestart={handleRestart}
+            onShutdown={handleShutdown}
+          />
+          <KRunner />
+          <ShortcutsDialog />
           <DesktopNotificationBanner
             notification={activeNotification}
             onClick={handleNotificationClick}
@@ -1220,7 +1230,7 @@ function DesktopContent({
       {mode === "shuttingDown" && <ShutdownOverlay onBootComplete={handleBootComplete} />}
       {mode === "restarting" && <RestartOverlay onBootComplete={handleBootComplete} />}
     </div>
-    </HyprProvider>
+    </PlasmaProvider>
   );
 }
 

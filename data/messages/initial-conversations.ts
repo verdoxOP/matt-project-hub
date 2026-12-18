@@ -46,7 +46,7 @@ export const initialConversations: Conversation[] = [
       {
         id: "hub-04",
         content:
-          "press alt+r to open the launcher and pick anything. mattOS is a good first stop, it's a real kernel booting in your browser",
+          "click the launcher in the bottom-left corner (or press alt+f1) and pick anything. mattOS is a good first stop, it's a real kernel booting in your browser",
         sender: "hub",
         timestamp: getTimeAgo(3),
         reactions: [
@@ -251,7 +251,7 @@ export const initialConversations: Conversation[] = [
       {
         id: "inspector-04",
         content:
-          "true, so here i inspect this desktop instead. open me and you'll see its live windows and workspaces",
+          "true, so here i inspect this kde desktop instead. it speaks hyprctl to me, so open me and you'll see its live windows and virtual desktops",
         sender: "Hyprland Inspector",
         timestamp: getTimeAgo(1 * DAY + 3 * HOUR + 4),
       },

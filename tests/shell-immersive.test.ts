@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { isModPressed } from "../lib/hypr/immersive";
+import { isModPressed } from "../lib/shell/immersive";
 
 const keys = (altKey: boolean, metaKey: boolean, ctrlKey = false) => ({ altKey, metaKey, ctrlKey });
 

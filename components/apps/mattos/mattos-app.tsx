@@ -11,7 +11,7 @@ import {
   subscribeMattOSVm,
   type MattOSVmState,
 } from "@/lib/mattos/mattos-vm";
-import { shellFontVars } from "@/lib/hypr/shell-fonts";
+import { shellFontVars } from "@/lib/shell/fonts";
 import { cn } from "@/lib/utils";
 
 // matches the px-4 / py-3 padding on the terminal container

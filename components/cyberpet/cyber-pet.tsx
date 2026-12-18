@@ -3,9 +3,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Check } from "lucide-react";
 import { useAudio } from "@/lib/music/audio-context";
-import { useHypr } from "@/lib/hypr/hypr-context";
-import { THEME } from "@/lib/hypr/hypr-config";
-import { shellFontVars } from "@/lib/hypr/shell-fonts";
+import { usePlasma } from "@/lib/plasma/plasma-context";
+import { THEME } from "@/lib/plasma/plasma-config";
+import "@/components/plasma/plasma.css";
+import { shellFontVars } from "@/lib/shell/fonts";
 import { cn } from "@/lib/utils";
 import { createPetBridge, petBackend, type PetConfig } from "./pet-backend";
 import { mountPet } from "./pet";
@@ -129,7 +130,7 @@ function PetMenu({
 
   return (
     <div
-      className={cn(shellFontVars, "shell-ui fixed z-[9600] w-56 rounded-lg p-1 shadow-2xl")}
+      className={cn(shellFontVars, "plasma-ui fixed z-[9600] w-56 rounded-lg p-1 shadow-2xl")}
       style={{
         left: Math.min(x, window.innerWidth - 232),
         top: Math.min(y, window.innerHeight - 260),
@@ -169,7 +170,7 @@ function PetMenu({
 
 // The pet lives above the windows like a layer-shell overlay, not as a tiled client
 export function CyberPet() {
-  const { launchApp } = useHypr();
+  const { launchApp } = usePlasma();
   const { playbackState } = useAudio();
   const enabled = usePetEnabled();
   const rootRef = useRef<HTMLDivElement>(null);

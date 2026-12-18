@@ -1,6 +1,6 @@
 # AGENTS.md
 
-macos desktop environment on the web. next.js, react, tailwind, supabase.
+kde plasma (breeze dark) desktop environment on the web, forked from a macos one. next.js, react, tailwind, supabase.
 
 this file captures the patterns and conventions that matter most when working in this codebase. it should grow as new patterns emerge and stay trimmed as old ones become obvious.
 
@@ -17,7 +17,10 @@ this file captures the patterns and conventions that matter most when working in
 | `lib/window-context.tsx` | window state machine (open/close/focus/minimize/drag/resize) |
 | `lib/sidebar-persistence.ts` | view state persistence + `clearAppState()` |
 | `docs/design-system.md` | UI conventions and desktop z-index layer guide |
-| `components/desktop/` | desktop shell (dock, menu bar, window, notification center) |
+| `components/desktop/` | desktop composition (`desktop.tsx`), notification center, lock/boot overlays |
+| `components/plasma/` | plasma shell: panel, kickoff, krunner, breeze window decoration, desktop icons |
+| `lib/plasma/` | plasma context (virtual desktops, shortcuts, immersive mode), config, geometry, app search |
+| `lib/hypr/hypr-ipc.ts` | hyprctl-shaped window state the shell publishes for the hyprland inspector and cyberpet |
 | `components/apps/` | all app implementations |
 
 ## living docs
@@ -35,7 +38,8 @@ read before building, update when you ship:
 ## conventions
 
 - **state persistence**: sessionStorage for per-tab view/runtime state and the complete desktop window layout; localStorage for durable user content, preferences, and anonymous identity. window close clears app view state via `clearAppState()` automatically
-- **window management**: `useWindowManager()` for operations, `useWindowFocus()` for focus state
+- **window management**: `useWindowManager()` for operations, `useWindowFocus()` for focus state, `usePlasma()` for shell state (virtual desktops, taskbar, launcher popups). apps never draw their own window buttons in the shell: `PlasmaWindow` draws the breeze title bar
+- **keyboard shortcuts**: the browser can't have the windows key outside immersive mode (fullscreen + keyboard lock), so every meta bind needs an alt twin. a lone alt keydown is swallowed so windows doesn't focus the browser menu
 - **desktop vs mobile**: use `isMobileView` / `isDesktop` prop, never raw viewport queries
 - **hover states**: gate hover-only styles with Tailwind's `can-hover:` variant so touch devices never get sticky hover treatments
 - **menu system**: menus are mutually exclusive via `openMenu` state in `menu-bar.tsx`. panel-style menus follow the `status-menus.tsx` pattern. use `useClickOutside()` for dismissal

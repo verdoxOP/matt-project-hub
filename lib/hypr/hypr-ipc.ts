@@ -1,8 +1,9 @@
 // A browser-side stand-in for Hyprland's IPC: `hyprctl -j` shaped JSON and a
-// socket2-style event stream, fed by the web compositor in hypr-context.tsx.
-// Tools written against real Hyprland (like the inspector) read from here unchanged.
+// socket2-style event stream. The desktop shell (lib/plasma) publishes its window
+// state here, so tools written against real Hyprland (the inspector, CyberPet's
+// fullscreen check) keep working unchanged.
 
-import { HYPR_CONFIG } from "./hypr-config";
+const MONITOR = { name: "WEB-1", description: "Browser viewport" } as const;
 
 export interface HyprWorkspaceRef {
   id: number;
@@ -80,6 +81,8 @@ export interface HyprCompositorState {
   activeWorkspace: number;
   activeAddress: string | null;
   viewport: { width: number; height: number };
+  /** space taken by panels: top, bottom, left, right (hyprctl's reserved is t,b,l,r) */
+  reserved: [number, number, number, number];
 }
 
 let compositorState: HyprCompositorState = {
@@ -87,6 +90,7 @@ let compositorState: HyprCompositorState = {
   activeWorkspace: 1,
   activeAddress: null,
   viewport: { width: 0, height: 0 },
+  reserved: [0, 0, 0, 0],
 };
 
 const eventListeners = new Set<(line: string) => void>();
@@ -127,8 +131,8 @@ export function workspaceRef(id: number): HyprWorkspaceRef {
 
 // Equivalent of: hyprctl -j clients / monitors / workspaces / activewindow
 export function getHyprSnapshot(): HyprSnapshot {
-  const { clients, activeWorkspace, activeAddress, viewport } = compositorState;
-  const { name, description } = HYPR_CONFIG.monitor;
+  const { clients, activeWorkspace, activeAddress, viewport, reserved } = compositorState;
+  const { name, description } = MONITOR;
 
   const monitor: HyprMonitor = {
     id: 0,
@@ -143,7 +147,7 @@ export function getHyprSnapshot(): HyprSnapshot {
     y: 0,
     activeWorkspace: workspaceRef(activeWorkspace),
     specialWorkspace: { id: 0, name: "" },
-    reserved: [0, HYPR_CONFIG.bar.height, 0, 0],
+    reserved,
     scale: typeof window === "undefined" ? 1 : window.devicePixelRatio,
     transform: 0,
     focused: true,

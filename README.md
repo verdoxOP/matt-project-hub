@@ -1,6 +1,6 @@
 # mattOS — matt nabbe's web desktop
 
-a hyprland-style desktop that runs in the browser and hosts my projects. instead of a list of links, every project is an app you can open, move around and actually use.
+a kde plasma desktop that runs in the browser and hosts my projects. instead of a list of links, every project is an app you can open, move around and actually use.
 
 i'm matt nabbe ([verdoxOP](https://github.com/verdoxOP)), an hbo-ict student at fontys university of applied sciences in the netherlands. i mostly build full-stack apps with java spring boot, next.js, react, postgresql, docker and github actions, and i'm learning c and rust for systems and embedded work.
 
@@ -15,7 +15,7 @@ i'm matt nabbe ([verdoxOP](https://github.com/verdoxOP)), an hbo-ict student at 
 
 alongside those, the desktop keeps the apps from the original project: notes, messages, finder, a terminal, textedit, preview, music, photos, calendar, weather, games and settings. the terminal and finder list my public github repos under `~/Projects`.
 
-press `alt+r` to open the launcher.
+open the application launcher in the bottom-left corner, or press `alt+f1`. `alt+f2` opens krunner, and dragging a window to a screen edge tiles it. the tray has an immersive mode that goes fullscreen so the windows key works too.
 
 ## stack
 

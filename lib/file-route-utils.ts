@@ -21,7 +21,8 @@ and i'm learning c and rust for systems and embedded work.
 - Hyprland Inspector: a tauri debugger for the hyprland compositor
 - CyberPet: a tauri desktop pet for hyprland
 
-alt+r opens the launcher.
+this desktop is kde plasma: the launcher sits in the bottom-left corner (alt+f1),
+krunner searches everything (alt+f2), and dragging a window to a screen edge tiles it.
 
 more on github: https://github.com/verdoxOP
 `;

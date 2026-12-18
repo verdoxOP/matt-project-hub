@@ -104,7 +104,7 @@ export function WindowControls({
   className,
   closeOnly = false,
 }: WindowControlsProps) {
-  // Hyprland has no client-side decorations: windows are closed with Mod+C
+  // In the shell, KWin-style server-side decorations (components/plasma/plasma-window.tsx) draw the buttons
   if (inShell) {
     return null;
   }

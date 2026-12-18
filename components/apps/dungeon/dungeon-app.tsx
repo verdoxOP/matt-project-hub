@@ -4,8 +4,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { RotateCcw } from "lucide-react";
 import { useWindowFocus } from "@/lib/window-focus-context";
 import { useWindowManager } from "@/lib/window-context";
-import { useHypr } from "@/lib/hypr/hypr-context";
-import { shellFontVars } from "@/lib/hypr/shell-fonts";
+import { usePlasma } from "@/lib/plasma/plasma-context";
+import { shellFontVars } from "@/lib/shell/fonts";
 import { cn } from "@/lib/utils";
 
 const GAME_URL = "/dungeon/index.html";
@@ -20,13 +20,14 @@ const STATUS_LABEL: Record<BuildStatus, string> = {
 };
 
 // The game lives in a same-origin iframe, so while it has focus the shell's
-// window-level keydown listeners never fire. Alt combos are the shell's
-// $mainMod binds: forward them to the parent window and swallow them in the
-// game only if the shell actually handled them. Everything else stays in the game.
-// Windows-key combos are forwarded too: in immersive mode they are $mainMod.
+// window-level keydown listeners never fire. Alt and Meta combos (and Ctrl+F1..F4)
+// are the Plasma shell's shortcuts: forward them to the parent window and swallow
+// them in the game only if the shell actually handled them. Everything else stays
+// in the game.
 function forwardAltKeys(frameWindow: Window): () => void {
   const handleKeyDown = (event: KeyboardEvent) => {
-    if (!event.altKey && !event.metaKey && event.key !== "Alt") {
+    const isDesktopSwitch = event.ctrlKey && /^F[1-9]$/.test(event.code);
+    if (!event.altKey && !event.metaKey && event.key !== "Alt" && !isDesktopSwitch) {
       return;
     }
     const forwarded = new KeyboardEvent("keydown", {
@@ -55,7 +56,7 @@ export function DungeonApp() {
   const windowFocus = useWindowFocus();
   const isFocused = windowFocus?.isFocused ?? true;
   const { getWindow } = useWindowManager();
-  const { focusWindowById, isLauncherOpen, isHotkeysOpen } = useHypr();
+  const { focusWindowById, isOverlayOpen } = usePlasma();
   const windowId = getWindow("dungeon")?.id;
 
   // Read inside iframe listeners, so they always see the current values
@@ -139,8 +140,8 @@ export function DungeonApp() {
 
   useEffect(() => detach, [detach]);
 
-  // also refocus when the launcher or hotkeys overlay closes over a focused game window
-  const overlayOpen = isLauncherOpen || isHotkeysOpen;
+  // also refocus when Kickoff, KRunner or the shortcuts dialog closes over a focused game window
+  const overlayOpen = isOverlayOpen;
   useEffect(() => {
     if (isFocused && status === "running" && !overlayOpen) {
       focusGame();

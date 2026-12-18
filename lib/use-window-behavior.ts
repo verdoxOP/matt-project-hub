@@ -8,8 +8,9 @@ export type { Position, Size } from "@/types/window";
 export type ResizeDirection = "n" | "s" | "e" | "w" | "ne" | "nw" | "se" | "sw" | null;
 
 // Layout constants
-export const MENU_BAR_HEIGHT = 28;
-export const DOCK_HEIGHT = 80;
+// Plasma layout: nothing reserved at the top, the panel takes the bottom 44px
+export const MENU_BAR_HEIGHT = 0;
+export const DOCK_HEIGHT = 44;
 
 interface UseWindowBehaviorProps {
   position: Position;

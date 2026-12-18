@@ -20,7 +20,7 @@ $ uptime
 building since 2024
 ```
 
-hey. you've reached my desktop. it's not a mac, it's not a real hyprland session either. it's a tiling window manager i wrote in react so you can poke around my projects without installing anything.
+hey. you've reached my desktop. it's not a real kde plasma session, it's a plasma-style desktop i built in react so you can poke around my projects without installing anything.
 
 **by day:** java spring boot, next.js, react, postgresql, docker, github actions. the boring stack that ships.
 
@@ -28,9 +28,10 @@ hey. you've reached my desktop. it's not a mac, it's not a real hyprland session
 
 ## how to use this place
 
-- `alt + r` opens the launcher
-- `alt + q` gives you a terminal
-- `alt + shift + /` shows every keybind
+- the launcher sits in the bottom-left corner (`alt + f1`)
+- `alt + f2` opens krunner: type anything
+- drag a window to a screen edge to tile it, to the top to maximize
+- the keyboard icon in the tray shows every shortcut
 - every project has a thread in **Messages**
 
 start with **mattOS**. it's a real kernel, booting in your browser tab, right now.
@@ -86,7 +87,7 @@ typing in the browser terminal goes over the serial port now. com1 interrupts, a
 
 ## try it
 
-open **mattOS** from the launcher (`alt + r`) and give it a few seconds to boot.
+double-click **mattOS** on the desktop and give it a few seconds to boot.
 $md$
 ),
 (
@@ -116,21 +117,22 @@ $md$
   'rice notes', 'rice-notes', '🖥️', '7', true, now() - interval '3 days',
 $md$# rice notes
 
-i daily-drive linux with **hyprland**. my rice is called **CyberArch**, built with ags.
+**CyberArch** is my linux rice: a **hyprland** setup built with ags.
 
-this desktop is a love letter to that setup:
+this site runs **kde plasma** instead: a desktop anyone can use with a mouse, no keybinds to learn.
 
-- **dwindle tiling.** every new window splits the focused one, same as hyprland's default layout
-- **workspaces 1–9** with `alt + 1..9`, move windows with `alt + shift + 1..9`
-- **vim keys.** `alt + h j k l` to move focus
+- **breeze dark** window decorations, with minimize, maximize and close where you expect them
+- **quick tiling.** drag a window to the left or right edge for half the screen, to the top to maximize
+- **four virtual desktops** in the panel pager, or `ctrl + f1..f4`
+- **immersive mode** in the tray goes fullscreen, so the windows key works as meta
 
 ## hyprland inspector
 
-a tauri app i wrote to watch the compositor live: windows, workspaces, events as they happen. the version on this site is connected to the fake compositor that runs this page. open it next to a few other apps and watch it react.
+a tauri app i wrote to watch the hyprland compositor live: windows, workspaces, events as they happen. the plasma desktop here speaks hyprctl to it, so open it next to a few other apps and watch it react.
 
 ## cyberpet
 
-the little guy walking around your screen. he reacts to typing, music and idling, and hides when you go fullscreen. right-click him.
+the little guy walking around your screen. he reacts to typing, music and idling, and hides when you maximize a window. right-click him.
 $md$
 ),
 (
